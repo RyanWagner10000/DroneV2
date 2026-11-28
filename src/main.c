@@ -65,6 +65,7 @@ static void init_peripherals(void)
 
     init_timer2();
     init_timer3();
+    init_timer5();
     init_timer10();
     usart_write_string("Timers Setup!\n");
 
@@ -279,6 +280,8 @@ int main(void)
 
     // Set base height/pressure
     pressure_ground = avg_num / (float)avg_den;
+    restart_timer5();
+    uint32_t tim5_counter = 0;
 
     while (1)
     {
@@ -323,6 +326,9 @@ int main(void)
             __disable_irq();
 
             // Perform SD Card Write
+            tim5_counter = get_timer5();
+            usart_write_number((int32_t)tim5_counter);
+            usart_write_char('\n');
 
             __enable_irq();
         }
