@@ -42,10 +42,13 @@ typedef struct
     volatile uint32_t OR;        // offset: 0x50
 } timer3_TypeDef;
 
-void restart_one_sec_timer(void);
+void restart_tenth_sec_timer(void);
 void reset_one_sec_flag(void);
 void set_one_sec_flag(void);
 uint8_t get_one_sec_flag(void);
+void reset_tenth_sec_flag(void);
+void set_tenth_sec_flag(void);
+uint8_t get_tenth_sec_flag(void);
 void init_timer3(void);
 
 #endif // TIMER3_H
