@@ -33,6 +33,43 @@ typedef struct
     float *buffer;
 } RollingAverage;
 
+typedef struct
+{
+    union
+    {
+        int16_t xyz[3];
+        uint8_t bytes[6];
+    } data;
+} AccelGyroData;
+
+typedef struct
+{
+    float pressure;
+    union
+    {
+        float height;
+        uint8_t bytes[4];
+    } data;
+} BaroData;
+
+typedef enum
+{
+    RELATIVE_HEIGHT,
+    ACCELEROMETER,
+    GYROSCOPE,
+    RADIO,
+    MOTOR_PWM,
+
+} RecordType;
+
+typedef struct __attribute__((packed))
+{
+    uint32_t time;
+    RecordType type;
+    uint8_t length;
+    uint8_t payload[32];
+} Record;
+
 enum CONTROLLER_BUTTON
 {
     BUTTON_A = 0,

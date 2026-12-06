@@ -185,7 +185,7 @@ void TIM3_IRQHandler(void)
         (void)TIM3->SR;
 
         // Set flag
-        set_one_sec_flag();
+        set_tenth_sec_flag();
     }
     return;
 }

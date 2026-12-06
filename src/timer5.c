@@ -46,13 +46,16 @@ void init_timer5(void)
     RCC->APB1ENR |= (1U << 3);
 
     // clock/((PSC+1)*(ARR+1)) = Frequency
-    // 48,000,000/((47+1)*(0+1)) = 1000000Hz = 1us
+    // 96,000,000/((95+1)*(0+1)) = 1000000Hz = 1us
 
     // Set Prescaler
-    TIM5->PSC = 47U;
+    TIM5->PSC = 95U;
 
     // Set Auto-reload Register
     TIM5->ARR = 0xFFFFFFFF;
+
+    // Trigger event to load the Prescalar and ARR
+    TIM5->EGR |= (1U << 0);
 
     // Set counter to 0
     TIM5->CNT = 0;
